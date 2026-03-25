@@ -1,0 +1,535 @@
+/* ============================================================
+   MOVIE WATCHLIST — CSS Stylesheet
+   Font: Playfair Display (headings) + DM Sans (body)
+   Theme: Dark cinematic with warm amber accents
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap');
+
+/* ── Reset & Root ─────────────────────────────────────────── */
+
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --bg-page:        #0d0d0f;
+    --bg-card:        #16161a;
+    --bg-input:       #1e1e24;
+    --bg-hover:       #22222a;
+
+    --amber-100:      #FAC775;
+    --amber-200:      #EF9F27;
+    --amber-dim:      #8a5a0d;
+
+    --text-primary:   #f0ede6;
+    --text-secondary: #9c9890;
+    --text-muted:     #5e5c58;
+
+    --border:         rgba(255,255,255,0.08);
+    --border-hover:   rgba(255,255,255,0.16);
+
+    --radius-sm:      6px;
+    --radius-md:      12px;
+    --radius-lg:      18px;
+    --radius-xl:      24px;
+
+    --shadow-card:    0 4px 32px rgba(0,0,0,0.5);
+    --shadow-glow:    0 0 0 3px rgba(239,159,39,0.25);
+
+    --font-display:   'Playfair Display', Georgia, serif;
+    --font-body:      'DM Sans', system-ui, sans-serif;
+
+    --transition:     0.18s ease;
+}
+
+/* ── Base ─────────────────────────────────────────────────── */
+
+body {
+    font-family: var(--font-body);
+    font-size: 15px;
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+    min-height: 100vh;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* ── Layout ───────────────────────────────────────────────── */
+
+.app-wrapper {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 3rem 1.5rem 6rem;
+}
+
+/* ── Header ───────────────────────────────────────────────── */
+
+.app-header {
+    margin-bottom: 3rem;
+    text-align: center;
+    position: relative;
+}
+
+.app-header::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 2px;
+    background: var(--amber-200);
+    margin: 1.25rem auto 0;
+    border-radius: 2px;
+}
+
+.app-title {
+    font-family: var(--font-display);
+    font-size: 2.6rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--text-primary);
+    line-height: 1.15;
+}
+
+.app-title span {
+    color: var(--amber-200);
+}
+
+.app-subtitle {
+    font-size: 0.95rem;
+    font-weight: 300;
+    color: var(--text-secondary);
+    margin-top: 0.4rem;
+    letter-spacing: 0.03em;
+}
+
+/* ── Stats Bar ────────────────────────────────────────────── */
+
+.stats-bar {
+    display: flex;
+    gap: 1px;
+    background: var(--border);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    margin-bottom: 2.5rem;
+}
+
+.stat-item {
+    flex: 1;
+    background: var(--bg-card);
+    padding: 1rem 1.25rem;
+    text-align: center;
+}
+
+.stat-value {
+    font-family: var(--font-display);
+    font-size: 1.7rem;
+    font-weight: 600;
+    color: var(--amber-100);
+    line-height: 1;
+    display: block;
+}
+
+.stat-label {
+    font-size: 0.78rem;
+    font-weight: 400;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    margin-top: 0.3rem;
+    display: block;
+}
+
+/* ── Add Movie Form ───────────────────────────────────────── */
+
+.add-form {
+    background: var(--bg-card);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.75rem;
+    margin-bottom: 2.5rem;
+    box-shadow: var(--shadow-card);
+}
+
+.add-form-title {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.add-form-title::before {
+    content: '';
+    display: inline-block;
+    width: 3px;
+    height: 1.1em;
+    background: var(--amber-200);
+    border-radius: 2px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+}
+
+.form-row-full {
+    margin-bottom: 0.75rem;
+}
+
+/* ── Inputs ───────────────────────────────────────────────── */
+
+.input,
+.textarea {
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    width: 100%;
+    background: var(--bg-input);
+    color: var(--text-primary);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 0.65rem 0.9rem;
+    outline: none;
+    transition: border-color var(--transition), box-shadow var(--transition);
+    appearance: none;
+}
+
+.input::placeholder,
+.textarea::placeholder {
+    color: var(--text-muted);
+}
+
+.input:hover,
+.textarea:hover {
+    border-color: var(--border-hover);
+}
+
+.input:focus,
+.textarea:focus {
+    border-color: var(--amber-dim);
+    box-shadow: var(--shadow-glow);
+}
+
+.textarea {
+    resize: vertical;
+    min-height: 80px;
+    line-height: 1.5;
+}
+
+/* ── Star Rating Input ────────────────────────────────────── */
+
+.rating-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+}
+
+.rating-label {
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    letter-spacing: 0.03em;
+    white-space: nowrap;
+}
+
+.star-input-group {
+    display: flex;
+    gap: 4px;
+    direction: rtl;   /* trick: right-to-left so CSS sibling selectors work */
+}
+
+/* Individual star buttons inside the input group.
+   Wire these up with onClick handlers to set the rating state.
+   Add the class .active for the selected star and all stars below it.
+   Example JSX:
+     <div className="star-input-group">
+       {[5,4,3,2,1].map(n => (
+         <button
+           key={n}
+           type="button"
+           className={`star-btn ${rating >= n ? 'active' : ''}`}
+           onClick={() => setRating(n)}
+           aria-label={`Rate ${n} star${n > 1 ? 's' : ''}`}
+         >★</button>
+       ))}
+     </div>
+*/
+.star-btn {
+    background: none;
+    border: none;
+    font-size: 1.45rem;
+    color: var(--text-muted);
+    cursor: pointer;
+    padding: 0 2px;
+    line-height: 1;
+    transition: color var(--transition), transform var(--transition);
+    direction: ltr;
+}
+
+.star-btn:hover,
+.star-btn:hover ~ .star-btn,
+.star-btn.active {
+    color: var(--amber-200);
+}
+
+.star-btn:hover {
+    transform: scale(1.2);
+}
+
+/* ── Submit Button ────────────────────────────────────────── */
+
+.btn-add {
+    font-family: var(--font-body);
+    font-size: 0.88rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    padding: 0.65rem 1.4rem;
+    background: var(--amber-200);
+    color: #1a1000;
+    border: none;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+}
+
+.btn-add:hover {
+    background: var(--amber-100);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 16px rgba(239,159,39,0.3);
+}
+
+.btn-add:active {
+    transform: translateY(0);
+    box-shadow: none;
+}
+
+.btn-add:disabled {
+    background: var(--bg-hover);
+    color: var(--text-muted);
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+/* ── Section Heading ──────────────────────────────────────── */
+
+.section-heading {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.section-count {
+    font-family: var(--font-body);
+    font-size: 0.78rem;
+    font-weight: 400;
+    background: var(--bg-card);
+    border: 0.5px solid var(--border);
+    border-radius: 99px;
+    padding: 2px 10px;
+    color: var(--text-muted);
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+/* ── Empty State ──────────────────────────────────────────── */
+
+.empty-state {
+    display: flex;
+    flex-direction: column;
+    align-content: center;
+    justify-content: center;
+    text-align: center;
+    padding: 4rem 2rem;
+    color: var(--text-muted);
+}
+
+.empty-icon {
+    font-size: 2rem;
+    display: block;
+    margin-bottom: 1rem;
+    opacity: 0.4;
+}
+
+.empty-text {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-style: italic;
+    color: var(--text-muted);
+}
+
+/* ── Movie List ───────────────────────────────────────────── */
+
+.movie-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    list-style: none;
+}
+
+/* ── Movie Card ───────────────────────────────────────────── */
+
+.movie-card {
+    background: var(--bg-card);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.4rem 1.6rem;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.75rem 1rem;
+    align-items: start;
+    transition: border-color var(--transition), transform var(--transition), box-shadow var(--transition);
+    box-shadow: var(--shadow-card);
+    position: relative;
+    overflow: hidden;
+}
+
+.movie-card::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: transparent;
+    border-radius: 3px 0 0 3px;
+    transition: background var(--transition);
+}
+
+.movie-card:hover {
+    border-color: var(--border-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 40px rgba(0,0,0,0.6);
+}
+
+.movie-card:hover::before {
+    background: var(--amber-200);
+}
+
+/* ── Card: Main info block ────────────────────────────────── */
+
+.card-main {
+    min-width: 0;
+}
+
+.movie-title {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    line-height: 1.3;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* ── Star Display (emoji stars) ───────────────────────────── */
+
+/* Usage: render the .star-display div with the correct emoji stars.
+   Example: rating=3 → "⭐⭐⭐" + "✩✩" in a dimmer color.
+
+   Recommended JSX pattern:
+     <div className="star-display" aria-label={`${rating} out of 5 stars`}>
+       {'⭐'.repeat(rating)}
+       <span className="star-empty">{'✩'.repeat(5 - rating)}</span>
+     </div>
+*/
+
+.star-display {
+    font-size: 1rem;
+    margin-top: 0.35rem;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    gap: 1px;
+}
+
+.star-empty {
+    color: var(--text-muted);
+    opacity: 0.5;
+    font-size: 0.95rem;
+}
+
+.star-count-label {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    margin-left: 6px;
+    letter-spacing: 0.01em;
+}
+
+/* ── Card: Review ─────────────────────────────────────────── */
+
+.movie-review {
+    grid-column: 1 / -1;
+    font-size: 0.87rem;
+    font-weight: 300;
+    color: var(--text-secondary);
+    line-height: 1.65;
+    border-top: 0.5px solid var(--border);
+    padding-top: 0.85rem;
+    margin-top: 0.25rem;
+    font-style: italic;
+}
+
+.movie-review:empty {
+    display: none;
+}
+
+/* ── Card: Remove Button ──────────────────────────────────── */
+
+.btn-remove {
+    background: none;
+    border: 0.5px solid transparent;
+    border-radius: var(--radius-sm);
+    color: var(--text-muted);
+    font-size: 1.1rem;
+    cursor: pointer;
+    padding: 4px 7px;
+    line-height: 1;
+    transition: color var(--transition), border-color var(--transition), background var(--transition);
+    flex-shrink: 0;
+    align-self: start;
+}
+
+.btn-remove:hover {
+    color: #f09595;
+    border-color: rgba(240,149,149,0.35);
+    background: rgba(240,149,149,0.08);
+}
+
+/* ── Card: Date badge ─────────────────────────────────────── */
+
+.movie-date {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    letter-spacing: 0.02em;
+    margin-top: 0.2rem;
+}
+
+/* ── Responsive ───────────────────────────────────────────── */
+
+@media (max-width: 520px) {
+    .app-title        { font-size: 2rem; }
+    .add-form         { padding: 1.25rem; }
+    .form-row         { grid-template-columns: 1fr; }
+    .btn-add          { width: 100%; }
+    .stats-bar        { gap: 1px; }
+    .stat-item        { padding: 0.75rem 0.5rem; }
+    .stat-value       { font-size: 1.35rem; }
+}
